@@ -3,7 +3,106 @@
 
 Everything about [Frappe](https://github.com/frappe/frappe) and [ERPNext](https://github.com/frappe/erpnext) in containers.
 
-# Getting Started
+# Quick Deployment (Mahakaal & Mapit Projects)
+
+This repository includes a unified deployment script for quick setup of Frappe/ERPNext projects.
+
+## Prerequisites
+
+- [Docker](https://docs.docker.com/get-docker/)
+- [docker-compose](https://docs.docker.com/compose/)
+- [jq](https://stedolan.github.io/jq/) (JSON processor)
+
+## Usage
+
+The deployment script accepts two arguments: **JSON file path** and **frontend port**.
+
+```bash
+./deploy.sh <apps_json_file> <frontend_port>
+```
+
+### Examples
+
+**Deploy Mahakaal Project (minimal setup):**
+
+```bash
+./deploy.sh apps_mahakaal.json 8890
+```
+
+**Deploy Mapit Project (full ERPNext suite):**
+
+```bash
+./deploy.sh apps_mapit.json 8881
+```
+
+**Deploy with custom JSON and port:**
+
+```bash
+./deploy.sh /path/to/custom_apps.json 9000
+```
+
+### What Happens During Deployment
+
+1. **Validates** the JSON file and port number
+2. **Extracts** app names automatically from the JSON file
+3. **Cleans up** any previous deployment
+4. **Builds** the Docker images
+5. **Deploys** all services
+
+### Access Your Site
+
+After deployment completes (wait ~5 minutes for site creation), access your site at:
+
+```
+http://localhost:<PORT>/
+```
+
+**Default credentials:**
+- Username: `Administrator`
+- Password: `admin`
+
+## Configuration Files
+
+- **`combined.yml`** - Unified Docker Compose configuration
+- **`apps_mahakaal.json`** - App definitions for Mahakaal project
+- **`apps_mapit.json`** - App definitions for Mapit project (includes ERPNext suite)
+
+### JSON File Format
+
+The JSON file should contain an array of app repositories:
+
+```json
+[
+  {
+    "url": "https://github.com/frappe/erpnext",
+    "branch": "version-15"
+  },
+  {
+    "url": "https://github.com/your-org/your-app.git",
+    "branch": "develop"
+  }
+]
+```
+
+The deployment script automatically extracts app names from the URLs, so you only need to update the JSON file to add or remove apps.
+
+## Monitoring Deployment
+
+To view logs during site creation:
+
+```bash
+docker compose -f combined.yml logs -f create-site
+```
+
+To view all service logs:
+
+```bash
+docker compose -f combined.yml logs -f
+```
+
+---
+
+# Getting Started (Original Frappe Docker)
 
 To get started you need [Docker](https://docs.docker.com/get-docker/), [docker-compose](https://docs.docker.com/compose/), and [git](https://docs.github.com/en/get-started/getting-started-with-git/set-up-git) setup on your machine. For Docker basics and best practices refer to Docker's [documentation](http://docs.docker.com).
 
